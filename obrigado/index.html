@@ -2,6 +2,23 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601053031"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18601053031');
+</script>
+<!-- Event snippet for purchase conversion page -->
+<script>
+  gtag('event', 'conversion', {
+    'send_to': 'AW-18601053031/PsfsCJeKocEdEOeW1qVF',
+    'value': 1.0,
+    'currency': 'BRL',
+    'event_callback': function(){ if(window.irWA) window.irWA(); }
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Obrigado | Cardoso Pré-Moldados</title>
 <meta name="robots" content="noindex, nofollow">
@@ -36,7 +53,10 @@
     // só aceita o WhatsApp da Cardoso
     if(!/^https:\/\/wa\.me\/5561992679699(\?|$)/.test(w)) w='https://wa.me/5561992679699';
     document.getElementById('ir').href=w;
-    setTimeout(function(){ location.replace(w); },900);
+    // abre o WhatsApp depois que o Google registra a conversão (ou em 1,5s, no máximo)
+    var foi=false;
+    window.irWA=function(){ if(foi) return; foi=true; location.replace(w); };
+    setTimeout(window.irWA,1500);
   })();
 </script>
 </body>
