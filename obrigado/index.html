@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obrigado | Cardoso Pré-Moldados</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/imagens/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800..900&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--areia:#EFECE7;--grafite:#25282B;--laranja:#D97732;--muted:#5B6066}
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--areia);color:var(--grafite);font-family:'Manrope',system-ui,sans-serif;text-align:center}
+  main{max-width:440px}
+  img{width:88px;height:88px;margin-bottom:24px}
+  h1{font-family:'Archivo',system-ui,sans-serif;font-stretch:82%;font-weight:900;font-size:2rem;line-height:1.05;text-transform:uppercase;margin-bottom:12px}
+  p{color:var(--muted);font-size:1.02rem;line-height:1.55;margin-bottom:28px}
+  a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:100px;background:var(--laranja);color:#fff;font-weight:700;text-decoration:none}
+  .voltar{display:block;margin-top:18px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+  <img src="/imagens/favicon.svg" alt="Cardoso Pré-Moldados">
+  <h1>Obrigado pelo contato!</h1>
+  <p>Estamos abrindo o WhatsApp para você enviar o seu pedido. Se ele não abrir sozinho, toque no botão abaixo.</p>
+  <a class="btn" id="ir" href="https://wa.me/5561992679699">Abrir o WhatsApp</a>
+  <a class="voltar" href="/">Voltar ao site</a>
+</main>
+<script>
+  (function(){
+    var w=new URLSearchParams(location.search).get('w')||'';
+    // só aceita o WhatsApp da Cardoso
+    if(!/^https:\/\/wa\.me\/5561992679699(\?|$)/.test(w)) w='https://wa.me/5561992679699';
+    document.getElementById('ir').href=w;
+    setTimeout(function(){ location.replace(w); },900);
+  })();
+</script>
+</body>
+</html>
