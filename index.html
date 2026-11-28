@@ -725,6 +725,17 @@ a{color:inherit}
     window.addEventListener('scroll',req,{passive:true}); req();
   }
 
+  // WhatsApp passa pela página /obrigado (conversão do Google Ads)
+  function goWA(url){
+    var dest='/obrigado/?w='+encodeURIComponent(url);
+    var w=window.open(dest,'_blank'); if(!w) location.href=dest;
+  }
+  d.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+    if(!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault(); goWA(a.href);
+  });
+
   // Pedido pelo WhatsApp
   var orc=d.getElementById('orcamento');
   if(orc){ orc.addEventListener('submit',function(e){
@@ -733,8 +744,7 @@ a{color:inherit}
     if(f.qtd.value.trim()) t+='\nQuantidade: '+f.qtd.value.trim();
     if(f.local.value.trim()) t+='\nEntrega em: '+f.local.value.trim();
     if(f.nome.value.trim()) t+='\nNome: '+f.nome.value.trim();
-    var url='https://wa.me/5561992679699?text='+encodeURIComponent(t);
-    var w=window.open(url,'_blank'); if(!w) location.href=url;
+    goWA('https://wa.me/5561992679699?text='+encodeURIComponent(t));
   }); }
 
   // Galeria (ampliar)
