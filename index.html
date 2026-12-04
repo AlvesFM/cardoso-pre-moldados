@@ -284,10 +284,11 @@ a{color:inherit}
   .nav .nav-cta{margin:28px 0 0;min-height:54px;font-size:1rem}
 
   .hero{padding:112px 0 72px;min-height:0}
-  .hero{padding-bottom:360px}
-  .hero-bg{top:auto;height:430px}
-  .hero-bg img{object-position:60% 50%}
-  .hero::after{background:linear-gradient(180deg,rgba(239,236,231,1) 0%,rgba(239,236,231,1) calc(100% - 430px),rgba(239,236,231,.85) calc(100% - 390px),rgba(239,236,231,.45) calc(100% - 330px),rgba(239,236,231,.12) calc(100% - 270px),rgba(239,236,231,0) calc(100% - 230px))}
+  .hero{padding-bottom:calc(min(96vw,420px) + 20px)}
+  .hero-bg{top:auto;height:min(96vw,420px)}
+  .hero-bg img{object-position:55% 45%}
+  .hero::after{background:linear-gradient(180deg,rgba(239,236,231,1) 0%,rgba(239,236,231,1) calc(100% - min(96vw,420px)),rgba(239,236,231,.7) calc(100% - min(96vw,420px) + 40px),rgba(239,236,231,.25) calc(100% - min(96vw,420px) + 90px),rgba(239,236,231,0) calc(100% - min(96vw,420px) + 140px))}
+  .hero-facts{display:none}
   .hero h1{font-size:clamp(2.3rem,8.6vw,3.4rem)}
   .hero-sub{font-size:1.02rem;margin-bottom:28px}
   .section-head{grid-template-columns:1fr}
