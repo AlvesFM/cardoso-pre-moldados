@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="imagens/capa-blocos.webp" imagesrcset="imagens/capa-blocos-1200.webp 1200w, imagens/capa-blocos.webp 2400w" imagesizes="100vw" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="imagens/capa-blocos-mobile.webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="imagens/capa.webp" imagesrcset="imagens/capa-1200.webp 1200w, imagens/capa.webp 1984w" imagesizes="100vw" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="imagens/capa-mobile.webp" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +50,8 @@
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00"}
   ],
-  "hasMap": "https://maps.app.goo.gl/DZ4xfc6Rin1j3MFt6"
+  "hasMap": "https://maps.app.goo.gl/DZ4xfc6Rin1j3MFt6",
+  "sameAs": ["https://www.instagram.com/cardosopremoldado4/"]
 }
 </script>
 <style>
@@ -128,24 +129,38 @@ a{color:inherit}
 .nav .nav-cta{margin-left:12px;color:var(--grafite);padding:0 20px;border-radius:100px}
 .menu-btn{display:none}
 
-/* ===== Capa (foto do pátio ao fundo) ===== */
-.hero{position:relative;isolation:isolate;background:var(--areia);padding:170px 0 clamp(96px,10vw,140px);min-height:min(820px,100vh);display:flex;align-items:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg picture{display:block;width:100%;height:100%}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;animation:capaZoom 18s ease-out both}
-@keyframes capaZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(239,236,231,.96) 0%,rgba(239,236,231,.9) 32%,rgba(239,236,231,.45) 50%,rgba(239,236,231,0) 64%),linear-gradient(0deg,rgba(239,236,231,.9) 0%,rgba(239,236,231,0) 18%),linear-gradient(180deg,rgba(239,236,231,.8) 0,rgba(239,236,231,0) 150px)}
-@media (min-width:1400px){.header .wrap,.hero .wrap{max-width:var(--max-topo)}.hero::after{background:linear-gradient(90deg,rgba(239,236,231,.93) 0%,rgba(239,236,231,.9) calc(max(0px, 50% - var(--max-topo) / 2) + 520px),rgba(239,236,231,.45) calc(max(0px, 50% - var(--max-topo) / 2) + 700px),rgba(239,236,231,0) calc(max(0px, 50% - var(--max-topo) / 2) + 880px)),linear-gradient(0deg,rgba(239,236,231,.9) 0%,rgba(239,236,231,0) 18%),linear-gradient(180deg,rgba(239,236,231,.8) 0,rgba(239,236,231,0) 150px)}}
+/* ===== Capa (foto ao fundo) ===== */
+.hero{position:relative;isolation:isolate;background:#1C1E20;color:#fff;padding:150px 0 132px;min-height:min(860px,100vh);min-height:min(860px,100svh);display:flex;align-items:center;overflow:hidden}
+.hero-slides{position:absolute;inset:0;z-index:-1}
+.hero-slide{position:absolute;inset:0;opacity:0;--ov1:.8;--ov2:.55}
+.hero-slide.is-active{opacity:1}
+.hero-slide picture{display:block;width:100%;height:100%}
+.hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.035);transition:transform 7s ease-out}
+.hero-slide.is-active img{transform:none}
+.hero-slide--2{--ov1:.82;--ov2:.6}
+.hero-slide--2 img{object-position:50% 50%}
+.hero-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,24,var(--ov1)) 0%,rgba(20,22,24,var(--ov2)) 40%,rgba(20,22,24,.12) 70%,rgba(20,22,24,0) 100%),linear-gradient(0deg,rgba(20,22,24,.6) 0%,rgba(20,22,24,0) 32%),linear-gradient(180deg,rgba(20,22,24,.55) 0%,rgba(20,22,24,0) 170px)}
 .hero .wrap{position:relative;width:100%}
 .hero-text{max-width:640px}
-.hero h1{font-family:var(--font-title);font-stretch:80%;font-weight:900;font-size:clamp(2.6rem,5vw,4.6rem);line-height:.96;letter-spacing:-.01em;text-transform:uppercase;color:var(--grafite);margin:20px 0 22px}
-.hero h1 em{font-style:normal;color:var(--laranja)}
-.hero-sub{font-size:1.12rem;color:var(--escuro);max-width:500px;margin-bottom:34px}
+.hero .label{color:var(--laranja-claro)}
+.hero .label::before{background:var(--laranja)}
+.hero h1{font-family:var(--font-title);font-stretch:80%;font-weight:900;font-size:clamp(2.6rem,5vw,4.6rem);line-height:.96;letter-spacing:-.01em;text-transform:uppercase;color:#fff;margin:20px 0 22px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero h1 em{font-style:normal;color:var(--laranja-claro)}
+.hero-sub{font-size:1.12rem;color:rgba(255,255,255,.86);max-width:500px;margin-bottom:34px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn-line{background:rgba(255,255,255,.6)}
-.hero-facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(37,40,43,.14);list-style:none;max-width:520px}
-.hero-facts li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--escuro);font-weight:600}
-.hero-facts svg{width:20px;height:20px;stroke:var(--laranja-texto);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero .btn-line{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .btn-line:hover{background:#fff;border-color:#fff;color:var(--grafite)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);list-style:none;max-width:520px}
+.hero-facts li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:rgba(255,255,255,.86);font-weight:600}
+.hero-facts svg{width:20px;height:20px;stroke:var(--laranja-claro);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (min-width:1400px){.header .wrap,.hero .wrap{max-width:var(--max-topo)}}
+
+/* Cabeçalho sobre a foto da capa */
+.header:not(.scrolled) .logo{color:#fff}
+.header:not(.scrolled) .logo-tag span{color:var(--laranja-claro)}
+.header:not(.scrolled) .nav a:not(.nav-cta){color:rgba(255,255,255,.86)}
+.header:not(.scrolled) .nav a:not(.nav-cta):hover{color:#fff}
+.header:not(.scrolled) .nav a.active{color:var(--laranja-claro)}
 
 /* ===== Produtos (catálogo) ===== */
 .produtos{background:linear-gradient(180deg,var(--areia) 0,var(--gelo) 220px)}
@@ -159,7 +174,9 @@ a{color:inherit}
 .prod-num{font-family:var(--font-title);font-stretch:75%;font-weight:900;font-size:.9rem;letter-spacing:.1em;color:var(--laranja-texto)}
 .prod h3{font-family:var(--font-title);font-stretch:82%;font-weight:900;font-size:1.4rem;line-height:1.05;text-transform:uppercase;color:var(--grafite);margin:6px 0 12px}
 .prod p{color:var(--muted);font-size:.98rem;margin-bottom:26px}
-.medidas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 24px}
+.tamanhos{margin:0 0 16px;padding:14px 0 16px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.prod .tamanhos-tit{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.medidas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .medidas li{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:800;color:var(--grafite);background:var(--gelo);border:1px solid var(--linha);border-radius:100px;padding:7px 14px}
 .medidas svg{width:16px;height:16px;fill:none;stroke:var(--laranja-texto);stroke-width:2;stroke-linejoin:round}
 .prod .btn{margin-top:auto;align-self:flex-start}
@@ -248,6 +265,15 @@ a{color:inherit}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.08)}
 .footer-bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:.82rem}
 
+.footer-ig{display:inline-flex;align-items:center;gap:8px}
+.footer-ig svg{width:17px;height:17px;fill:var(--laranja-claro);flex:none}
+.footer-social{display:flex;gap:12px;margin-top:20px}
+.social{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 22px -10px rgba(0,0,0,.5);transition:transform .25s var(--ease),filter .25s}
+.social svg{width:24px;height:24px;fill:#fff}
+.social:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.social-wa{background:#25D366}
+.social-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}
+
 /* ===== WhatsApp flutuante ===== */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
 .wa-float:hover{transform:scale(1.07)}
@@ -270,12 +296,12 @@ a{color:inherit}
   .nav a:not(.nav-cta){padding:10px 8px;font-size:.88rem}
   .catalog{grid-template-columns:1fr;gap:20px}
   .prod{flex-direction:row}
+  .catalog{grid-auto-rows:1fr}
   .prod-img{flex:0 0 46%;aspect-ratio:auto;min-height:280px;border-right:1px solid var(--linha)}
   .prod-body{border-top:0;justify-content:center;padding:32px}
 }
 @media (max-width:900px){
   html{scroll-padding-top:64px}
-  .header{background:rgba(239,236,231,.96)}
   .header.scrolled{background:rgba(255,255,255,.97)}
   .header .wrap,.header.scrolled .wrap{height:64px}
   .header .logo,.header.scrolled .logo{font-size:11.5px}
@@ -295,12 +321,12 @@ a{color:inherit}
   .nav a:not(.nav-cta)::after{display:none}
   .nav .nav-cta{margin:28px 0 0;min-height:54px;font-size:1rem}
 
-  .hero{padding:112px 0 72px;min-height:0}
-  .hero{padding-bottom:360px}
-  .hero-bg{top:auto;height:430px}
-  .hero-bg img{object-position:60% 50%}
-  .hero::after{background:linear-gradient(180deg,rgba(239,236,231,1) 0%,rgba(239,236,231,1) calc(100% - 430px),rgba(239,236,231,.85) calc(100% - 390px),rgba(239,236,231,.45) calc(100% - 330px),rgba(239,236,231,.12) calc(100% - 270px),rgba(239,236,231,0) calc(100% - 230px))}
-  .hero h1{font-size:clamp(2.3rem,8.6vw,3.4rem)}
+  .header{background:transparent}
+  .hero{padding:112px 0 56px;min-height:min(100vh,780px);min-height:min(100svh,780px);align-items:flex-end}
+  .hero-slide::after{background:linear-gradient(180deg,rgba(20,22,24,.62) 0%,rgba(20,22,24,.3) 20%,rgba(20,22,24,.5) 42%,rgba(20,22,24,.86) 70%,rgba(20,22,24,.94) 100%)}
+  .hero-slide--2 img{object-position:50% 50%}
+  .hero-facts{display:none}
+  .hero h1{font-size:clamp(2.2rem,8.4vw,3.3rem)}
   .hero-sub{font-size:1.02rem;margin-bottom:28px}
   .section-head{grid-template-columns:1fr}
   .sobre .wrap,.local .wrap{grid-template-columns:1fr}
@@ -316,6 +342,7 @@ a{color:inherit}
   .hero-actions .btn{width:100%}
   .hero-facts{flex-direction:column;gap:12px;margin-top:32px}
   .prod{flex-direction:column}
+  .catalog{grid-auto-rows:auto}
   .prod-img{flex:none;aspect-ratio:4/3;min-height:0;border-right:0}
   .prod-body{border-top:1px solid var(--linha);padding:24px 22px 26px}
   .prod h3{font-size:1.45rem}
@@ -334,6 +361,7 @@ a{color:inherit}
   .footer-top>div:first-child,.footer-top>div:last-child{grid-column:1/-1}
   .wa-float{width:56px;height:56px;right:16px;bottom:16px}
 }
+@media (max-width:380px){.hero .label{letter-spacing:.07em;gap:10px}.hero .label::before{width:18px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -373,6 +401,7 @@ a{color:inherit}
         <path d="M46 124 H78 C86 124 90 130 86 134 H70 C66 134 66 138 70 138 H104 L150 116 C156 113 162 118 158 124 L124 148 C120 151 115 152 110 152 H46 Z" fill="#FBF3E8"/>
       </g>
     </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></symbol>
   </defs>
 </svg>
@@ -405,7 +434,9 @@ a{color:inherit}
 
 <!-- CAPA -->
 <section class="hero" id="inicio">
-  <div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="imagens/capa-blocos-mobile.webp" width="1080" height="939"><img src="imagens/capa-blocos.webp" srcset="imagens/capa-blocos-1200.webp 1200w, imagens/capa-blocos.webp 2400w" sizes="100vw" alt="" width="2400" height="1601" fetchpriority="high"></picture></div>
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide hero-slide--2 is-active"><picture><source media="(max-width:900px)" srcset="imagens/capa-mobile.webp" width="1000" height="1819"><img src="imagens/capa.webp" srcset="imagens/capa-1200.webp 1200w, imagens/capa.webp 1984w" sizes="100vw" alt="" width="1984" height="1240" fetchpriority="high"></picture></div>
+  </div>
   <div class="wrap">
     <div class="hero-text">
       <p class="label rv">Pré-moldados · Park Way, Brasília - DF</p>
@@ -435,42 +466,54 @@ a{color:inherit}
     </div>
     <div class="catalog">
       <article class="prod rv">
-        <div class="prod-img"><img src="imagens/catalogo-blocos.webp" alt="Blocos de concreto de 14 cm e de 9 cm, lado a lado" width="960" height="720" loading="lazy"></div>
+        <div class="prod-img"><img src="imagens/catalogo-blocos.webp" alt="Bloco de concreto" width="1200" height="900" loading="lazy"></div>
         <div class="prod-body">
           <span class="prod-num">01</span>
           <h3>Blocos de concreto</h3>
+          <div class="tamanhos">
+            <p class="tamanhos-tit" id="tam-1">Tamanhos disponíveis:</p>
+            <ul class="medidas" aria-labelledby="tam-1"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>14 × 19 × 39 cm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>9 × 19 × 39 cm</li></ul>
+          </div>
           <p>Blocos para alvenaria estrutural e alvenaria de vedação. Diversos tamanhos e especificações técnicas.</p>
-          <ul class="medidas" aria-label="Medidas"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>14 × 19 × 39 cm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>9 × 19 × 39 cm</li></ul>
           <a class="btn btn-primary" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Blocos%20de%20Concreto." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de blocos</a>
         </div>
       </article>
       <article class="prod rv" style="--d:.08s">
-        <div class="prod-img"><img src="imagens/catalogo-canaletas.webp" alt="Canaletas de concreto de 14 cm e de 9 cm, lado a lado" width="960" height="720" loading="lazy"></div>
+        <div class="prod-img"><img src="imagens/catalogo-canaletas.webp" alt="Canaleta de concreto" width="1200" height="900" loading="lazy"></div>
         <div class="prod-body">
           <span class="prod-num">02</span>
           <h3>Canaletas e <span style="white-space:nowrap">meias-calhas</span></h3>
+          <div class="tamanhos">
+            <p class="tamanhos-tit" id="tam-2">Tamanhos disponíveis:</p>
+            <ul class="medidas" aria-labelledby="tam-2"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>14 × 19 × 39 cm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>9 × 19 × 39 cm</li></ul>
+          </div>
           <p>Canaletas e meias-calhas em concreto para cintas, vergas e contravergas. Resistência e praticidade.</p>
-          <ul class="medidas" aria-label="Medidas"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>14 × 19 × 39 cm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>9 × 19 × 39 cm</li></ul>
           <a class="btn btn-primary" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Canaletas." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de canaletas</a>
         </div>
       </article>
       <article class="prod rv" style="--d:.16s">
-        <div class="prod-img"><img src="imagens/catalogo-bloquete.webp" alt="Bloquetes de concreto" width="960" height="720" loading="lazy"></div>
+        <div class="prod-img"><img src="imagens/catalogo-bloquete.webp" alt="Bloquete de concreto de 16 faces" width="1200" height="900" loading="lazy"></div>
         <div class="prod-body">
           <span class="prod-num">03</span>
           <h3>Bloquetes</h3>
+          <div class="tamanhos">
+            <p class="tamanhos-tit" id="tam-3">Formato disponível:</p>
+            <ul class="medidas" aria-labelledby="tam-3"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5l1-3h4l1 3h5v4l-2 1 2 1v4h-5l-1 3h-4l-1-3H4v-4l2-1-2-1z"/></svg>16 faces</li></ul>
+          </div>
           <p>Bloquetes para calçadas, estacionamentos, pátios e áreas externas. Diversas cores e modelos.</p>
-          <ul class="medidas" aria-label="Formato"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5l1-3h4l1 3h5v4l-2 1 2 1v4h-5l-1 3h-4l-1-3H4v-4l2-1-2-1z"/></svg>16 faces</li></ul>
           <a class="btn btn-primary" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Bloquetes." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de bloquetes</a>
         </div>
       </article>
       <article class="prod rv" style="--d:.24s">
-        <div class="prod-img"><img src="imagens/catalogo-cobogo.webp" alt="Cobogó de concreto" width="960" height="720" loading="lazy"></div>
+        <div class="prod-img"><img src="imagens/catalogo-cobogo.webp" alt="Cobogó de concreto" width="1200" height="900" loading="lazy"></div>
         <div class="prod-body">
           <span class="prod-num">04</span>
           <h3>Cobogós</h3>
+          <div class="tamanhos">
+            <p class="tamanhos-tit" id="tam-4">Tamanhos disponíveis:</p>
+            <ul class="medidas" aria-labelledby="tam-4"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>30 × 30 cm</li></ul>
+          </div>
           <p>Cobogós de concreto para muros, fachadas e divisórias, com ventilação e luz natural.</p>
-          <ul class="medidas" aria-label="Medidas"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>30 × 30 cm</li></ul>
           <a class="btn btn-primary" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Cobog%C3%B3s." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de cobogós</a>
         </div>
       </article>
@@ -664,7 +707,12 @@ a{color:inherit}
         <li><a href="https://maps.app.goo.gl/DZ4xfc6Rin1j3MFt6" target="_blank" rel="noopener">Park Way, Brasília - DF</a></li>
         <li>Seg a Sex · 08:00 – 17:00</li>
         <li>Sábado · 08:00 – 12:00</li>
+        <li><a class="footer-ig" href="https://www.instagram.com/cardosopremoldado4/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@cardosopremoldado4</a></li>
       </ul>
+      <div class="footer-social">
+        <a class="social social-wa" href="https://wa.me/5561992679699" target="_blank" rel="noopener" aria-label="WhatsApp da Cardoso Pré-Moldados"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+        <a class="social social-ig" href="https://www.instagram.com/cardosopremoldado4/" target="_blank" rel="noopener" aria-label="Instagram @cardosopremoldado4"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      </div>
     </div>
   </div>
   <div class="footer-bottom">
