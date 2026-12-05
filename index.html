@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="imagens/capa-1.webp" imagesrcset="imagens/capa-1-1200.webp 1200w, imagens/capa-1.webp 2400w" imagesizes="100vw" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="imagens/capa-1.webp" imagesrcset="imagens/capa-1-1200.webp 1200w, imagens/capa-1.webp 1920w" imagesizes="100vw" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" as="image" href="imagens/capa-1-mobile.webp" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">
 {
@@ -132,7 +132,7 @@ a{color:inherit}
 .hero-slide picture{display:block;width:100%;height:100%}
 .hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.035);transition:transform 7s ease-out}
 .hero-slide.is-active img{transform:none}
-.hero-slide--1 img{object-position:60% 50%}
+.hero-slide--1 img{object-position:50% 45%}
 .hero-slide--2{--ov1:.82;--ov2:.6}
 .hero-slide--2 img{object-position:50% 50%}
 .hero-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,24,var(--ov1)) 0%,rgba(20,22,24,var(--ov2)) 40%,rgba(20,22,24,.12) 70%,rgba(20,22,24,0) 100%),linear-gradient(0deg,rgba(20,22,24,.6) 0%,rgba(20,22,24,0) 32%),linear-gradient(180deg,rgba(20,22,24,.55) 0%,rgba(20,22,24,0) 170px)}
@@ -318,7 +318,7 @@ a{color:inherit}
   .header{background:transparent}
   .hero{padding:112px 0 96px;min-height:min(100vh,780px);min-height:min(100svh,780px);align-items:flex-end}
   .hero-slide::after{background:linear-gradient(180deg,rgba(20,22,24,.62) 0%,rgba(20,22,24,.3) 20%,rgba(20,22,24,.5) 42%,rgba(20,22,24,.86) 70%,rgba(20,22,24,.94) 100%)}
-  .hero-slide--1 img{object-position:50% 50%}
+  .hero-slide--1 img{object-position:74% 50%}
   .hero-slide--2 img{object-position:50% 40%}
   .hero-facts{display:none}
   .hero h1{font-size:clamp(2.2rem,8.4vw,3.3rem)}
@@ -430,7 +430,7 @@ a{color:inherit}
 <!-- CAPA -->
 <section class="hero" id="inicio">
   <div class="hero-slides" aria-hidden="true">
-    <div class="hero-slide hero-slide--1 is-active"><picture><source media="(max-width:900px)" srcset="imagens/capa-1-mobile.webp" width="866" height="1560"><img src="imagens/capa-1.webp" srcset="imagens/capa-1-1200.webp 1200w, imagens/capa-1.webp 2400w" sizes="100vw" alt="" width="2400" height="1486" fetchpriority="high"></picture></div>
+    <div class="hero-slide hero-slide--1 is-active"><picture><source media="(max-width:900px)" srcset="imagens/capa-1-mobile.webp" width="1080" height="1438"><img src="imagens/capa-1.webp" srcset="imagens/capa-1-1200.webp 1200w, imagens/capa-1.webp 1920w" sizes="100vw" alt="" width="1920" height="1440" fetchpriority="high"></picture></div>
     <div class="hero-slide hero-slide--2"><picture><source media="(max-width:900px)" srcset="imagens/capa-2-mobile.webp" width="1000" height="1918"><img src="imagens/capa-2.webp" srcset="imagens/capa-2-1200.webp 1200w, imagens/capa-2.webp 2400w" sizes="100vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"></picture></div>
   </div>
   <div class="wrap">
@@ -449,7 +449,7 @@ a{color:inherit}
     </div>
   </div>
   <div class="wrap hero-ctrl" role="group" aria-label="Fotos da capa">
-    <button class="hero-dot is-active" type="button" aria-label="Mostrar foto 1: blocos de concreto empilhados no palete" aria-current="true"><span></span></button>
+    <button class="hero-dot is-active" type="button" aria-label="Mostrar foto 1: blocos de concreto paletizados no pátio" aria-current="true"><span></span></button>
     <button class="hero-dot" type="button" aria-label="Mostrar foto 2: blocos de concreto enfileirados" aria-current="false"><span></span></button>
   </div>
 </section>
