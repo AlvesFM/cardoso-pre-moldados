@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="imagens/capa-blocos.webp" imagesrcset="imagens/capa-blocos-1200.webp 1200w, imagens/capa-blocos.webp 2400w" imagesizes="100vw" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="imagens/capa-blocos-mobile.webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="imagens/capa-1.webp" imagesrcset="imagens/capa-1-1200.webp 1200w, imagens/capa-1.webp 2400w" imagesizes="100vw" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="imagens/capa-1-mobile.webp" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,24 +124,49 @@ a{color:inherit}
 .nav .nav-cta{margin-left:12px;color:var(--grafite);padding:0 20px;border-radius:100px}
 .menu-btn{display:none}
 
-/* ===== Capa (foto do pátio ao fundo) ===== */
-.hero{position:relative;isolation:isolate;background:var(--areia);padding:170px 0 clamp(96px,10vw,140px);min-height:min(820px,100vh);display:flex;align-items:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg picture{display:block;width:100%;height:100%}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;animation:capaZoom 18s ease-out both}
-@keyframes capaZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(239,236,231,.96) 0%,rgba(239,236,231,.9) 32%,rgba(239,236,231,.45) 50%,rgba(239,236,231,0) 64%),linear-gradient(0deg,rgba(239,236,231,.9) 0%,rgba(239,236,231,0) 18%),linear-gradient(180deg,rgba(239,236,231,.8) 0,rgba(239,236,231,0) 150px)}
-@media (min-width:1400px){.header .wrap,.hero .wrap{max-width:var(--max-topo)}.hero::after{background:linear-gradient(90deg,rgba(239,236,231,.93) 0%,rgba(239,236,231,.9) calc(max(0px, 50% - var(--max-topo) / 2) + 520px),rgba(239,236,231,.45) calc(max(0px, 50% - var(--max-topo) / 2) + 700px),rgba(239,236,231,0) calc(max(0px, 50% - var(--max-topo) / 2) + 880px)),linear-gradient(0deg,rgba(239,236,231,.9) 0%,rgba(239,236,231,0) 18%),linear-gradient(180deg,rgba(239,236,231,.8) 0,rgba(239,236,231,0) 150px)}}
+/* ===== Capa (banner com duas fotos) ===== */
+.hero{position:relative;isolation:isolate;background:#1C1E20;color:#fff;padding:150px 0 132px;min-height:min(860px,100vh);min-height:min(860px,100svh);display:flex;align-items:center;overflow:hidden}
+.hero-slides{position:absolute;inset:0;z-index:-1}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;--ov1:.8;--ov2:.55}
+.hero-slide.is-active{opacity:1}
+.hero-slide picture{display:block;width:100%;height:100%}
+.hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.035);transition:transform 7s ease-out}
+.hero-slide.is-active img{transform:none}
+.hero-slide--1 img{object-position:60% 50%}
+.hero-slide--2{--ov1:.82;--ov2:.6}
+.hero-slide--2 img{object-position:50% 50%}
+.hero-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,24,var(--ov1)) 0%,rgba(20,22,24,var(--ov2)) 40%,rgba(20,22,24,.12) 70%,rgba(20,22,24,0) 100%),linear-gradient(0deg,rgba(20,22,24,.6) 0%,rgba(20,22,24,0) 32%),linear-gradient(180deg,rgba(20,22,24,.55) 0%,rgba(20,22,24,0) 170px)}
 .hero .wrap{position:relative;width:100%}
 .hero-text{max-width:640px}
-.hero h1{font-family:var(--font-title);font-stretch:80%;font-weight:900;font-size:clamp(2.6rem,5vw,4.6rem);line-height:.96;letter-spacing:-.01em;text-transform:uppercase;color:var(--grafite);margin:20px 0 22px}
-.hero h1 em{font-style:normal;color:var(--laranja)}
-.hero-sub{font-size:1.12rem;color:var(--escuro);max-width:500px;margin-bottom:34px}
+.hero .label{color:var(--laranja-claro)}
+.hero .label::before{background:var(--laranja)}
+.hero h1{font-family:var(--font-title);font-stretch:80%;font-weight:900;font-size:clamp(2.6rem,5vw,4.6rem);line-height:.96;letter-spacing:-.01em;text-transform:uppercase;color:#fff;margin:20px 0 22px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero h1 em{font-style:normal;color:var(--laranja-claro)}
+.hero-sub{font-size:1.12rem;color:rgba(255,255,255,.86);max-width:500px;margin-bottom:34px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn-line{background:rgba(255,255,255,.6)}
-.hero-facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(37,40,43,.14);list-style:none;max-width:520px}
-.hero-facts li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--escuro);font-weight:600}
-.hero-facts svg{width:20px;height:20px;stroke:var(--laranja-texto);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero .btn-line{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .btn-line:hover{background:#fff;border-color:#fff;color:var(--grafite)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);list-style:none;max-width:520px}
+.hero-facts li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:rgba(255,255,255,.86);font-weight:600}
+.hero-facts svg{width:20px;height:20px;stroke:var(--laranja-claro);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero .hero-ctrl{position:absolute;left:0;right:0;bottom:36px;display:none;align-items:center;gap:4px}
+.js .hero .hero-ctrl{display:flex}
+.hero-dot{width:52px;height:36px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.hero-dot span{position:relative;display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.hero-dot span::after{content:"";position:absolute;inset:0;background:var(--laranja);transform:scaleX(0);transform-origin:left}
+.hero-dot.is-active span::after{transform:scaleX(1);transition:transform 6s linear}
+.hero.parado .hero-dot.is-active span::after{transition:none}
+.hero-dot:hover span{background:rgba(255,255,255,.55)}
+.hero-dot:focus-visible{outline-offset:0}
+.hero-num{margin-left:12px;font-size:.8rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+@media (min-width:1400px){.header .wrap,.hero .wrap{max-width:var(--max-topo)}}
+
+/* Cabeçalho sobre a foto da capa */
+.header:not(.scrolled) .logo{color:#fff}
+.header:not(.scrolled) .logo-tag span{color:var(--laranja-claro)}
+.header:not(.scrolled) .nav a:not(.nav-cta){color:rgba(255,255,255,.86)}
+.header:not(.scrolled) .nav a:not(.nav-cta):hover{color:#fff}
+.header:not(.scrolled) .nav a.active{color:var(--laranja-claro)}
 
 /* ===== Produtos (catálogo) ===== */
 .catalog{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -274,7 +299,6 @@ a{color:inherit}
 }
 @media (max-width:900px){
   html{scroll-padding-top:64px}
-  .header{background:rgba(239,236,231,.96)}
   .header.scrolled{background:rgba(255,255,255,.97)}
   .header .wrap,.header.scrolled .wrap{height:64px}
   .header .logo,.header.scrolled .logo{font-size:11.5px}
@@ -293,14 +317,15 @@ a{color:inherit}
   .nav a.active{color:var(--laranja-claro)}
   .nav .nav-cta{margin:28px 0 0;min-height:54px;font-size:1rem}
 
-  .hero{padding:112px 0 72px;min-height:0}
-  .hero{padding-bottom:calc(min(96vw,420px) + 20px)}
-  .hero-bg{top:auto;height:min(96vw,420px)}
-  .hero-bg img{object-position:55% 45%}
-  .hero::after{background:linear-gradient(180deg,rgba(239,236,231,1) 0%,rgba(239,236,231,1) calc(100% - min(96vw,420px)),rgba(239,236,231,.7) calc(100% - min(96vw,420px) + 40px),rgba(239,236,231,.25) calc(100% - min(96vw,420px) + 90px),rgba(239,236,231,0) calc(100% - min(96vw,420px) + 140px))}
+  .header{background:transparent}
+  .hero{padding:112px 0 96px;min-height:min(100vh,780px);min-height:min(100svh,780px);align-items:flex-end}
+  .hero-slide::after{background:linear-gradient(180deg,rgba(20,22,24,.62) 0%,rgba(20,22,24,.3) 20%,rgba(20,22,24,.5) 42%,rgba(20,22,24,.86) 70%,rgba(20,22,24,.94) 100%)}
+  .hero-slide--1 img{object-position:50% 50%}
+  .hero-slide--2 img{object-position:50% 40%}
   .hero-facts{display:none}
-  .hero h1{font-size:clamp(2.3rem,8.6vw,3.4rem)}
+  .hero h1{font-size:clamp(2.2rem,8.4vw,3.3rem)}
   .hero-sub{font-size:1.02rem;margin-bottom:28px}
+  .hero .hero-ctrl{bottom:26px}
   .section-head{grid-template-columns:1fr}
   .sobre .wrap,.local .wrap{grid-template-columns:1fr}
   .sobre-foto img{aspect-ratio:4/3}
@@ -333,6 +358,7 @@ a{color:inherit}
   .footer-top>div:first-child,.footer-top>div:last-child{grid-column:1/-1}
   .wa-float{width:56px;height:56px;right:16px;bottom:16px}
 }
+@media (max-width:380px){.hero .label{letter-spacing:.07em;gap:10px}.hero .label::before{width:18px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -405,7 +431,10 @@ a{color:inherit}
 
 <!-- CAPA -->
 <section class="hero" id="inicio">
-  <div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="imagens/capa-blocos-mobile.webp" width="1080" height="939"><img src="imagens/capa-blocos.webp" srcset="imagens/capa-blocos-1200.webp 1200w, imagens/capa-blocos.webp 2400w" sizes="100vw" alt="" width="2400" height="1601" fetchpriority="high"></picture></div>
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide hero-slide--1 is-active"><picture><source media="(max-width:900px)" srcset="imagens/capa-1-mobile.webp" width="866" height="1560"><img src="imagens/capa-1.webp" srcset="imagens/capa-1-1200.webp 1200w, imagens/capa-1.webp 2400w" sizes="100vw" alt="" width="2400" height="1486" fetchpriority="high"></picture></div>
+    <div class="hero-slide hero-slide--2"><picture><source media="(max-width:900px)" srcset="imagens/capa-2-mobile.webp" width="1000" height="1918"><img src="imagens/capa-2.webp" srcset="imagens/capa-2-1200.webp 1200w, imagens/capa-2.webp 2400w" sizes="100vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"></picture></div>
+  </div>
   <div class="wrap">
     <div class="hero-text">
       <p class="label rv">Pré-moldados · Park Way, Brasília - DF</p>
@@ -420,6 +449,11 @@ a{color:inherit}
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Seg a Sex 08h–17h · Sáb 08h–12h</li>
       </ul>
     </div>
+  </div>
+  <div class="wrap hero-ctrl" role="group" aria-label="Fotos da capa">
+    <button class="hero-dot is-active" type="button" aria-label="Mostrar foto 1: blocos de concreto empilhados no palete" aria-current="true"><span></span></button>
+    <button class="hero-dot" type="button" aria-label="Mostrar foto 2: blocos de concreto enfileirados" aria-current="false"><span></span></button>
+    <span class="hero-num" aria-hidden="true">01 / 02</span>
   </div>
 </section>
 
@@ -698,6 +732,45 @@ a{color:inherit}
   var header=d.querySelector('.header');
   function onScroll(){ header.classList.toggle('scrolled', window.scrollY>30); }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Capa: troca automática das fotos (6 s), com indicadores e deslize no celular
+  var hero=d.querySelector('.hero'), slides=d.querySelectorAll('.hero-slide'), dots=d.querySelectorAll('.hero-dot'), num=d.querySelector('.hero-num');
+  if(hero && slides.length>1){
+    var atual=0, timer=null, DUR=6000;
+    var calmo=window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+    var mostrar=function(i){
+      atual=(i+slides.length)%slides.length;
+      for(var k=0;k<slides.length;k++){
+        slides[k].classList.toggle('is-active',k===atual);
+        dots[k].classList.toggle('is-active',k===atual);
+        dots[k].setAttribute('aria-current',k===atual?'true':'false');
+      }
+      if(num) num.textContent='0'+(atual+1)+' / 0'+slides.length;
+    };
+    var parar=function(){ clearInterval(timer); timer=null; hero.classList.add('parado'); };
+    var tocar=function(){
+      parar();
+      if(calmo.matches || d.hidden) return;
+      hero.classList.remove('parado');
+      var b=dots[atual]; b.classList.remove('is-active'); void b.offsetWidth; b.classList.add('is-active');
+      timer=setInterval(function(){ mostrar(atual+1); },DUR);
+    };
+    for(var k=0;k<dots.length;k++){ (function(n){ dots[n].addEventListener('click',function(){ mostrar(n); tocar(); }); })(k); }
+    var x0=null, y0=null;
+    hero.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+    hero.addEventListener('touchend',function(e){
+      if(x0===null) return;
+      var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5){ mostrar(atual+(dx<0?1:-1)); tocar(); }
+    },{passive:true});
+    if(window.matchMedia && window.matchMedia('(hover:hover)').matches){
+      hero.addEventListener('mouseenter',parar);
+      hero.addEventListener('mouseleave',tocar);
+    }
+    d.addEventListener('visibilitychange',function(){ if(d.hidden) parar(); else tocar(); });
+    if(calmo.addEventListener) calmo.addEventListener('change',tocar);
+    tocar();
+  }
 
   // Menu mobile
   var btn=d.querySelector('.menu-btn'), nav=d.getElementById('menu');
