@@ -13,7 +13,7 @@ Publicado na Vercel a partir da branch `main`.
 As fotos de produtos e do pátio são da própria Cardoso Pré-Moldados, enviadas pelo cliente, e foram tratadas (cor, contraste, nitidez e enquadramento) sem alterar os produtos:
 
 - `capa`: foto de blocos de concreto enfileirados ao fundo da capa, enviada pelo cliente. Ampliada com Real-ESRGAN e misturada com a original para manter a textura real, com ruído de cor removido. Tem recorte próprio para celular (`-mobile`). Os blocos não foram redesenhados.
-- `catalogo-*`: blocos e canaletas (14 cm e 9 cm; as de 9 cm com resolução aumentada por Real-ESRGAN), bloquetes e cobogó (isolado da foto do pátio, com manchas de ferrugem e sujeira removidas) recortados e montados sobre fundo de estúdio.
+- `catalogo-*`: fotos oficiais enviadas pelo cliente (bloco, canaleta e bloquete de 16 faces; o cobogó continua sendo o recorte da foto do pátio). Todas recortadas e montadas no mesmo fundo de estúdio, com a mesma luz, sombra e enquadramento (1200×900). A canaleta foi ampliada com Real-ESRGAN e misturada com a original para manter a textura. Os produtos não foram redesenhados.
 - `foto-*`: fotos do pátio usadas na seção da empresa e na galeria.
 - `og-cardoso.jpg`: imagem de compartilhamento montada com os recortes.
 
