@@ -149,16 +149,14 @@ a{color:inherit}
 .hero-facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);list-style:none;max-width:520px}
 .hero-facts li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:rgba(255,255,255,.86);font-weight:600}
 .hero-facts svg{width:20px;height:20px;stroke:var(--laranja-claro);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.hero .hero-ctrl{position:absolute;left:0;right:0;bottom:36px;display:none;align-items:center;gap:4px}
+.hero .hero-ctrl{position:absolute;left:0;right:0;bottom:36px;display:none;align-items:center;gap:2px}
 .js .hero .hero-ctrl{display:flex}
-.hero-dot{width:52px;height:36px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
-.hero-dot span{position:relative;display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
-.hero-dot span::after{content:"";position:absolute;inset:0;background:var(--laranja);transform:scaleX(0);transform-origin:left}
-.hero-dot.is-active span::after{transform:scaleX(1);transition:transform 6s linear}
-.hero.parado .hero-dot.is-active span::after{transition:none}
-.hero-dot:hover span{background:rgba(255,255,255,.55)}
-.hero-dot:focus-visible{outline-offset:0}
-.hero-num{margin-left:12px;font-size:.8rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.hero-dot{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hero-dot span{display:block;width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.45);transition:width .35s var(--ease),background .35s}
+.hero-dot.is-active span{width:24px;background:var(--laranja)}
+.hero-dot:hover span{background:rgba(255,255,255,.75)}
+.hero-dot.is-active:hover span{background:var(--laranja)}
+.hero-dot:focus-visible{outline-offset:0;border-radius:14px}
 @media (min-width:1400px){.header .wrap,.hero .wrap{max-width:var(--max-topo)}}
 
 /* Cabeçalho sobre a foto da capa */
@@ -453,7 +451,6 @@ a{color:inherit}
   <div class="wrap hero-ctrl" role="group" aria-label="Fotos da capa">
     <button class="hero-dot is-active" type="button" aria-label="Mostrar foto 1: blocos de concreto empilhados no palete" aria-current="true"><span></span></button>
     <button class="hero-dot" type="button" aria-label="Mostrar foto 2: blocos de concreto enfileirados" aria-current="false"><span></span></button>
-    <span class="hero-num" aria-hidden="true">01 / 02</span>
   </div>
 </section>
 
@@ -734,7 +731,7 @@ a{color:inherit}
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
   // Capa: troca automática das fotos (6 s), com indicadores e deslize no celular
-  var hero=d.querySelector('.hero'), slides=d.querySelectorAll('.hero-slide'), dots=d.querySelectorAll('.hero-dot'), num=d.querySelector('.hero-num');
+  var hero=d.querySelector('.hero'), slides=d.querySelectorAll('.hero-slide'), dots=d.querySelectorAll('.hero-dot');
   if(hero && slides.length>1){
     var atual=0, timer=null, DUR=6000;
     var calmo=window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
@@ -745,14 +742,12 @@ a{color:inherit}
         dots[k].classList.toggle('is-active',k===atual);
         dots[k].setAttribute('aria-current',k===atual?'true':'false');
       }
-      if(num) num.textContent='0'+(atual+1)+' / 0'+slides.length;
     };
     var parar=function(){ clearInterval(timer); timer=null; hero.classList.add('parado'); };
     var tocar=function(){
       parar();
       if(calmo.matches || d.hidden) return;
       hero.classList.remove('parado');
-      var b=dots[atual]; b.classList.remove('is-active'); void b.offsetWidth; b.classList.add('is-active');
       timer=setInterval(function(){ mostrar(atual+1); },DUR);
     };
     for(var k=0;k<dots.length;k++){ (function(n){ dots[n].addEventListener('click',function(){ mostrar(n); tocar(); }); })(k); }
