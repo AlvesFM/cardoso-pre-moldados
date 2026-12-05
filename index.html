@@ -168,7 +168,9 @@ a{color:inherit}
 .prod-num{font-family:var(--font-title);font-stretch:75%;font-weight:900;font-size:.9rem;letter-spacing:.1em;color:var(--laranja-texto)}
 .prod h3{font-family:var(--font-title);font-stretch:82%;font-weight:900;font-size:1.4rem;line-height:1.05;text-transform:uppercase;color:var(--grafite);margin:6px 0 12px}
 .prod p{color:var(--muted);font-size:.98rem;margin-bottom:26px}
-.medidas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 24px}
+.tamanhos{margin:0 0 16px;padding:14px 0 16px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.prod .tamanhos-tit{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.medidas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .medidas li{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:800;color:var(--grafite);background:var(--areia);border:1px solid var(--linha);border-radius:100px;padding:7px 14px}
 .medidas svg{width:16px;height:16px;fill:none;stroke:var(--laranja-texto);stroke-width:2;stroke-linejoin:round}
 .prod .btn{margin-top:auto;align-self:flex-start}
@@ -454,8 +456,11 @@ a{color:inherit}
         <div class="prod-body">
           <span class="prod-num">01</span>
           <h3>Blocos de concreto</h3>
+          <div class="tamanhos">
+            <p class="tamanhos-tit" id="tam-1">Tamanhos disponíveis:</p>
+            <ul class="medidas" aria-labelledby="tam-1"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>14 × 19 × 39 cm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>9 × 19 × 39 cm</li></ul>
+          </div>
           <p>Blocos para alvenaria estrutural e alvenaria de vedação. Diversos tamanhos e especificações técnicas.</p>
-          <ul class="medidas" aria-label="Medidas"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>14 × 19 × 39 cm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>9 × 19 × 39 cm</li></ul>
           <a class="btn btn-primary" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Blocos%20de%20Concreto." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de blocos</a>
         </div>
       </article>
@@ -464,8 +469,11 @@ a{color:inherit}
         <div class="prod-body">
           <span class="prod-num">02</span>
           <h3>Canaletas e <span style="white-space:nowrap">meias-calhas</span></h3>
+          <div class="tamanhos">
+            <p class="tamanhos-tit" id="tam-2">Tamanhos disponíveis:</p>
+            <ul class="medidas" aria-labelledby="tam-2"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>14 × 19 × 39 cm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>9 × 19 × 39 cm</li></ul>
+          </div>
           <p>Canaletas e meias-calhas em concreto para cintas, vergas e contravergas. Resistência e praticidade.</p>
-          <ul class="medidas" aria-label="Medidas"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>14 × 19 × 39 cm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>9 × 19 × 39 cm</li></ul>
           <a class="btn btn-primary" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Canaletas." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de canaletas</a>
         </div>
       </article>
@@ -474,8 +482,11 @@ a{color:inherit}
         <div class="prod-body">
           <span class="prod-num">03</span>
           <h3>Bloquetes</h3>
+          <div class="tamanhos">
+            <p class="tamanhos-tit" id="tam-3">Formato disponível:</p>
+            <ul class="medidas" aria-labelledby="tam-3"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5l1-3h4l1 3h5v4l-2 1 2 1v4h-5l-1 3h-4l-1-3H4v-4l2-1-2-1z"/></svg>16 faces</li></ul>
+          </div>
           <p>Bloquetes para calçadas, estacionamentos, pátios e áreas externas. Diversas cores e modelos.</p>
-          <ul class="medidas" aria-label="Formato"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5l1-3h4l1 3h5v4l-2 1 2 1v4h-5l-1 3h-4l-1-3H4v-4l2-1-2-1z"/></svg>16 faces</li></ul>
           <a class="btn btn-primary" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Bloquetes." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de bloquetes</a>
         </div>
       </article>
@@ -484,8 +495,11 @@ a{color:inherit}
         <div class="prod-body">
           <span class="prod-num">04</span>
           <h3>Cobogós</h3>
+          <div class="tamanhos">
+            <p class="tamanhos-tit" id="tam-4">Tamanhos disponíveis:</p>
+            <ul class="medidas" aria-labelledby="tam-4"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>30 × 30 cm</li></ul>
+          </div>
           <p>Cobogós de concreto para muros, fachadas e divisórias, com ventilação e luz natural.</p>
-          <ul class="medidas" aria-label="Medidas"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>30 × 30 cm</li></ul>
           <a class="btn btn-primary" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Cobog%C3%B3s." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de cobogós</a>
         </div>
       </article>
