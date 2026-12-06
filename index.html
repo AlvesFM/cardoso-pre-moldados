@@ -129,7 +129,7 @@ a{color:inherit}
 .header .logo-tag{display:none}
 .header.scrolled .logo{font-size:13px}
 .nav{display:flex;align-items:center;gap:4px}
-.nav a{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--escuro);padding:10px 12px;border-radius:8px;transition:color .2s}
+.nav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--escuro);padding:10px 12px;border-radius:8px;transition:color .2s}
 .nav a:hover{color:var(--grafite)}
 .nav a.active{color:var(--laranja-texto)}
 .nav .nav-cta{margin-left:12px;color:var(--grafite);padding:0 20px;border-radius:100px}
@@ -259,7 +259,7 @@ a{color:inherit}
 .footer .logo-tag span{color:#F39A4F;font-size:9px;letter-spacing:.2em;margin-right:-.2em}
 .footer .logo-tag i{width:14px}
 .footer-about{font-size:.92rem;margin-top:20px;max-width:300px}
-.footer h2{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.footer .footer-tit{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px}
 .footer ul{list-style:none;display:grid;gap:10px;font-size:.92rem}
 .footer a{text-decoration:none}
 .footer a:hover{color:var(--laranja-claro)}
@@ -278,6 +278,8 @@ a{color:inherit}
 /* ===== WhatsApp flutuante ===== */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
 .wa-float:hover{transform:scale(1.07)}
+/* Some quando o formulário/rodapé (que já têm WhatsApp) ou o aviso de cookies estão na tela */
+.wa-float.escondido{opacity:0;visibility:hidden;transform:scale(.8);transition:opacity .25s,transform .25s var(--ease),visibility 0s .25s}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 
 /* ===== Aviso de cookies ===== */
@@ -336,7 +338,8 @@ a{color:inherit}
   .hero{padding:112px 0 56px;min-height:min(100vh,780px);min-height:min(100svh,780px);align-items:flex-end}
   .hero-slide::after{background:linear-gradient(180deg,rgba(20,22,24,.62) 0%,rgba(20,22,24,.3) 20%,rgba(20,22,24,.5) 42%,rgba(20,22,24,.86) 70%,rgba(20,22,24,.94) 100%)}
   .hero-slide--2 img{object-position:50% 50%}
-  .hero-facts{display:none}
+  .hero-facts{margin-top:24px;padding-top:18px;gap:8px 20px}
+  .hero-facts li{font-size:.84rem}
   .hero h1{font-size:clamp(2.2rem,8.4vw,3.3rem)}
   .hero-sub{font-size:1.02rem;margin-bottom:28px}
   .section-head{grid-template-columns:1fr}
@@ -351,7 +354,7 @@ a{color:inherit}
 }
 @media (max-width:640px){
   .hero-actions .btn{width:100%}
-  .hero-facts{flex-direction:column;gap:12px;margin-top:32px}
+  .hero-facts{flex-direction:column;gap:8px;margin-top:22px}
   .prod{flex-direction:column}
   .catalog{grid-auto-rows:auto}
   .prod-img{flex:none;aspect-ratio:4/3;min-height:0;border-right:0}
@@ -693,7 +696,7 @@ a{color:inherit}
       <p class="footer-about">Fabricação de blocos de concreto, canaletas, meias-calhas, bloquetes e cobogós com qualidade comprovada para todo o DF e entorno.</p>
     </div>
     <div>
-      <h2>Navegação</h2>
+      <p class="footer-tit">Navegação</p>
       <ul>
         <li><a href="#produtos">Produtos</a></li>
         <li><a href="#empresa">A empresa</a></li>
@@ -703,7 +706,7 @@ a{color:inherit}
       </ul>
     </div>
     <div>
-      <h2>Produtos</h2>
+      <p class="footer-tit">Produtos</p>
       <ul>
         <li><a href="#produtos">Blocos de concreto</a></li>
         <li><a href="#produtos">Canaletas e meias-calhas</a></li>
@@ -712,7 +715,7 @@ a{color:inherit}
       </ul>
     </div>
     <div>
-      <h2>Contato</h2>
+      <p class="footer-tit">Contato</p>
       <ul>
         <li><a href="https://wa.me/5561992679699" target="_blank" rel="noopener">WhatsApp (61) 99267-9699</a></li>
         <li><a href="https://maps.app.goo.gl/DZ4xfc6Rin1j3MFt6" target="_blank" rel="noopener">Park Way, Brasília - DF</a></li>
@@ -746,7 +749,7 @@ a{color:inherit}
 
 <dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
   <button class="lb-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <img src="" alt="">
+  <img alt="">
   <p></p>
 </dialog>
 
@@ -791,26 +794,18 @@ a{color:inherit}
     secs.forEach(function(s){ if(s) so.observe(s); });
   }
 
-  // Profundidade: produtos da capa seguem o mouse e a rolagem
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var layers=[].slice.call(d.querySelectorAll('[data-depth]'));
-  if(layers.length && !reduce){
-    var mx=0,my=0,sy=0,ticking=false;
-    function apply(){
-      ticking=false;
-      layers.forEach(function(l){
-        var k=parseFloat(l.getAttribute('data-depth'))||10;
-        var r=l.getBoundingClientRect(), vis=r.bottom>0 && r.top<innerHeight;
-        if(!vis) return;
-        var c=(r.top+r.height/2-innerHeight/2)/innerHeight;
-        l.style.transform='translate3d('+(mx*k).toFixed(1)+'px,'+(my*k - c*k*2).toFixed(1)+'px,0)';
-      });
-    }
-    function req(){ if(!ticking){ ticking=true; requestAnimationFrame(apply); } }
-    if(window.matchMedia('(pointer:fine)').matches){
-      window.addEventListener('mousemove',function(e){ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); req(); },{passive:true});
-    }
-    window.addEventListener('scroll',req,{passive:true}); req();
+  // WhatsApp flutuante: some onde já existe botão de WhatsApp (pedido e rodapé)
+  var waf=d.querySelector('.wa-float'), alvosWA=[d.getElementById('contato'), d.querySelector('.footer')], visiveis=new Set();
+  if(waf && 'IntersectionObserver' in window){
+    var wo=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ en.isIntersecting ? visiveis.add(en.target) : visiveis.delete(en.target); });
+      atualizaWA();
+    },{threshold:.15});
+    alvosWA.forEach(function(el){ if(el) wo.observe(el); });
+  }
+  function atualizaWA(){
+    var ckAberto=d.getElementById('cookies') && !d.getElementById('cookies').hidden;
+    if(waf) waf.classList.toggle('escondido', visiveis.size>0 || ckAberto);
   }
 
   // WhatsApp passa pela página /obrigado (conversão do Google Ads)
@@ -840,16 +835,17 @@ a{color:inherit}
   try{ escolha=localStorage.getItem('cookies-cardoso'); }catch(e){}
   if(ck){
     if(!escolha) ck.hidden=false;
+    atualizaWA();
     ck.addEventListener('click',function(e){
       var b=e.target.closest('[data-cookies]'); if(!b) return;
       var v=b.getAttribute('data-cookies');
       try{ localStorage.setItem('cookies-cardoso', v); }catch(err){}
       var g=v==='aceito'?'granted':'denied';
       if(window.gtag) gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});
-      ck.hidden=true;
+      ck.hidden=true; atualizaWA();
     });
     var abrir=d.getElementById('abrir-cookies');
-    if(abrir) abrir.addEventListener('click',function(){ ck.hidden=false; ck.querySelector('[data-cookies]').focus(); });
+    if(abrir) abrir.addEventListener('click',function(){ ck.hidden=false; atualizaWA(); ck.querySelector('[data-cookies]').focus(); });
   }
 
   // Galeria (ampliar)
