@@ -2,11 +2,19 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601053031"></script>
+<!-- Consentimento (LGPD): começa negado até o visitante aceitar no aviso de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c=null; try{ c=localStorage.getItem('cookies-cardoso'); }catch(e){}
+    var v=c==='aceito'?'granted':'denied';
+    gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,wait_for_update:500});
+  })();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601053031"></script>
+<script>
   gtag('js', new Date());
   gtag('config', 'AW-18601053031');
 </script>
@@ -77,6 +85,15 @@ a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .wrap>*{min-width:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Acabamento tipográfico: títulos com linhas equilibradas, textos sem palavra sozinha na última linha */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+::selection{background:var(--laranja-claro);color:var(--grafite)}
+html{accent-color:var(--laranja)}
+.medidas li,.cta-phone,.prod-num,.info-list p{font-variant-numeric:tabular-nums}
+/* Ícones de traço com a mesma espessura visual em qualquer tamanho */
+svg[viewBox] :is(path,circle,rect,line,polyline){vector-effect:non-scaling-stroke}
+.skip:focus,.skip:focus-visible{position:fixed;left:16px;top:16px;z-index:200;width:auto;height:auto;clip:auto;overflow:visible;padding:12px 18px;border-radius:100px;background:var(--grafite);color:#fff;font-weight:700;text-decoration:none}
 
 /* ===== Logo (proporções do arquivo original; 1em = altura do nome) ===== */
 .logo{display:inline-flex;align-items:center;gap:.737em;text-decoration:none;color:#0B3A38;font-family:'Manrope',system-ui,sans-serif;font-size:15px;line-height:1}
@@ -104,7 +121,7 @@ a{color:inherit}
 .btn-primary svg{fill:var(--grafite)}
 .btn-line{border-color:rgba(37,40,43,.25);color:var(--grafite)}
 .btn-line:hover{border-color:var(--grafite);background:#fff}
-.btn-line svg{stroke:currentColor;fill:none;stroke-width:2}
+.btn-line svg{stroke:currentColor;fill:none;stroke-width:1.75}
 .btn-dark{background:var(--grafite);color:#fff}
 .btn-dark:hover{background:var(--escuro);transform:translateY(-2px)}
 .btn-dark svg{fill:#fff}
@@ -116,9 +133,11 @@ a{color:inherit}
 .header.scrolled{background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--linha),0 12px 30px -24px rgba(28,30,32,.4)}
 .header.scrolled .wrap{height:70px}
 .header .logo{transition:font-size .35s var(--ease)}
+/* No cabeçalho o slogan ficaria com ~5px (ilegível): aparece só no rodapé, em tamanho legível */
+.header .logo-tag{display:none}
 .header.scrolled .logo{font-size:13px}
 .nav{display:flex;align-items:center;gap:4px}
-.nav a{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--escuro);padding:10px 12px;border-radius:8px;transition:color .2s}
+.nav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--escuro);padding:10px 12px;border-radius:8px;transition:color .2s}
 .nav a:hover{color:var(--grafite)}
 .nav a.active{color:var(--laranja-texto)}
 .nav .nav-cta{margin-left:12px;color:var(--grafite);padding:0 20px;border-radius:100px}
@@ -147,7 +166,7 @@ a{color:inherit}
 .hero .btn-line:hover{background:#fff;border-color:#fff;color:var(--grafite)}
 .hero-facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);list-style:none;max-width:520px}
 .hero-facts li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:rgba(255,255,255,.86);font-weight:600}
-.hero-facts svg{width:20px;height:20px;stroke:var(--laranja-claro);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero-facts svg{width:20px;height:20px;stroke:var(--laranja-claro);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (min-width:1400px){.header .wrap,.hero .wrap{max-width:var(--max-topo)}}
 
 /* Cabeçalho sobre a foto da capa */
@@ -172,8 +191,20 @@ a{color:inherit}
 .prod .tamanhos-tit{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .medidas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .medidas li{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:800;color:var(--grafite);background:var(--areia);border:1px solid var(--linha);border-radius:100px;padding:7px 14px}
-.medidas svg{width:16px;height:16px;fill:none;stroke:var(--laranja-texto);stroke-width:2;stroke-linejoin:round}
+.medidas svg{width:16px;height:16px;fill:none;stroke:var(--laranja-texto);stroke-width:1.75;stroke-linejoin:round}
 .prod .btn{margin-top:auto;align-self:flex-start}
+/* Desktop: título, tamanhos, texto e botão alinhados na mesma altura nos 4 cards */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:1061px){
+    .catalog{grid-template-rows:repeat(6,auto);row-gap:0}
+    .prod{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
+    .prod-body{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+    .prod-body>*{min-width:0}
+    .prod-num{align-self:end}
+    .prod h3{align-self:start}
+    .prod .btn{align-self:end;justify-self:stretch;margin-top:0}
+  }
+}
 @media (min-width:1061px){.prod .btn{align-self:stretch;padding:0 14px;gap:8px;font-size:.9rem}.prod .btn svg{width:18px;height:18px}}
 
 /* ===== A empresa ===== */
@@ -182,11 +213,11 @@ a{color:inherit}
 .sobre-foto{position:relative}
 .sobre-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);box-shadow:var(--sombra)}
 .sobre-selo{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:100px;padding:10px 18px 10px 12px;font-size:.85rem;font-weight:700;color:var(--grafite);box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
-.sobre-selo svg{width:20px;height:20px;stroke:var(--laranja-texto);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sobre-selo svg{width:20px;height:20px;stroke:var(--laranja-texto);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .sobre-text>p:not(.label){color:var(--muted);font-size:1.06rem;margin:20px 0 32px}
 .pilares{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
 .pilar{padding-top:20px;border-top:1px solid rgba(37,40,43,.14)}
-.pilar svg{width:30px;height:30px;stroke:var(--laranja-texto);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.pilar svg{width:30px;height:30px;stroke:var(--laranja-texto);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
 .pilar h3{font-size:1rem;font-weight:800;color:var(--grafite);margin-bottom:4px}
 .pilar p{font-size:.92rem;color:var(--muted)}
 
@@ -199,7 +230,7 @@ a{color:inherit}
 .dif-item{padding:36px 32px 36px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .dif-item:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid rgba(255,255,255,.12)}
 .dif-icon{width:52px;height:52px;border-radius:14px;background:rgba(217,119,50,.14);display:grid;place-items:center;margin-bottom:20px}
-.dif-icon svg{width:28px;height:28px;stroke:var(--laranja-claro);fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.dif-icon svg{width:28px;height:28px;stroke:var(--laranja-claro);fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
 .dif-item h3{font-family:var(--font-title);font-stretch:85%;font-weight:800;font-size:1.2rem;text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
 .dif-item p{color:#B9BCBF;font-size:.95rem;max-width:300px}
 
@@ -209,6 +240,10 @@ a{color:inherit}
 .gal figure{position:relative;aspect-ratio:4/3}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .gal:hover img{transform:scale(1.05)}
+/* Indica que a foto amplia ao clicar */
+.gal::after{content:"";position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2325282B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/16px no-repeat;opacity:0;transform:scale(.85);transition:opacity .25s,transform .25s var(--ease)}
+.gal:hover::after,.gal:focus-visible::after{opacity:1;transform:none}
+@media (hover:none){.gal::after{opacity:1;transform:none;width:30px;height:30px;top:8px;right:8px;background-size:14px}}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(20,22,24,.75));color:#fff;font-size:.88rem;font-weight:700}
 
 /* ===== Localização ===== */
@@ -217,7 +252,7 @@ a{color:inherit}
 .local .lead{margin-top:16px}
 .info-list{list-style:none;margin-top:32px;display:grid;gap:12px}
 .info-list li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-radius:var(--r-sm);padding:18px 20px}
-.info-list svg{width:22px;height:22px;flex:none;stroke:var(--laranja-texto);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.info-list svg{width:22px;height:22px;flex:none;stroke:var(--laranja-texto);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .info-list h3{font-size:1rem;font-weight:800;color:var(--grafite)}
 .info-list p,.info-list a{font-size:.94rem;color:var(--muted)}
 .info-list a{text-decoration:none;font-weight:600}
@@ -245,9 +280,10 @@ a{color:inherit}
 .footer{background:var(--grafite-2);color:#B9BCBF}
 .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-top:72px;padding-bottom:56px}
 .footer .logo{font-size:14px;color:#fff}
-.footer .logo-tag span{color:#F39A4F}
+.footer .logo-tag span{color:#F39A4F;font-size:9px;letter-spacing:.2em;margin-right:-.2em}
+.footer .logo-tag i{width:14px}
 .footer-about{font-size:.92rem;margin-top:20px;max-width:300px}
-.footer h2{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.footer .footer-tit{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px}
 .footer ul{list-style:none;display:grid;gap:10px;font-size:.92rem}
 .footer a{text-decoration:none}
 .footer a:hover{color:var(--laranja-claro)}
@@ -266,7 +302,20 @@ a{color:inherit}
 /* ===== WhatsApp flutuante ===== */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
 .wa-float:hover{transform:scale(1.07)}
+/* Some quando o formulário/rodapé (que já têm WhatsApp) ou o aviso de cookies estão na tela */
+.wa-float.escondido{opacity:0;visibility:hidden;transform:scale(.8);transition:opacity .25s,transform .25s var(--ease),visibility 0s .25s}
 .wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* ===== Aviso de cookies ===== */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:95;max-width:440px;background:#fff;color:var(--texto);border-radius:var(--r);padding:20px 22px;box-shadow:0 24px 60px -20px rgba(28,30,32,.55);border:1px solid var(--linha)}
+.cookies[hidden]{display:none}
+.cookies p{font-size:.92rem;line-height:1.5}
+.cookies a{color:var(--laranja-texto);font-weight:700}
+.cookies-acoes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cookies-acoes .btn{flex:1 1 140px}
+.footer-bottom button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
+.footer-bottom a{text-decoration:underline}
+.footer-legal{display:flex;gap:16px;flex-wrap:wrap}
 
 /* ===== Lightbox ===== */
 .lightbox{margin:auto;border:0;padding:0;background:transparent;max-width:min(1100px,92vw);max-height:90vh;overflow:visible}
@@ -313,7 +362,8 @@ a{color:inherit}
   .hero{padding:112px 0 56px;min-height:min(100vh,780px);min-height:min(100svh,780px);align-items:flex-end}
   .hero-slide::after{background:linear-gradient(180deg,rgba(20,22,24,.62) 0%,rgba(20,22,24,.3) 20%,rgba(20,22,24,.5) 42%,rgba(20,22,24,.86) 70%,rgba(20,22,24,.94) 100%)}
   .hero-slide--2 img{object-position:50% 50%}
-  .hero-facts{display:none}
+  .hero-facts{margin-top:24px;padding-top:18px;gap:8px 20px}
+  .hero-facts li{font-size:.84rem}
   .hero h1{font-size:clamp(2.2rem,8.4vw,3.3rem)}
   .hero-sub{font-size:1.02rem;margin-bottom:28px}
   .section-head{grid-template-columns:1fr}
@@ -328,12 +378,14 @@ a{color:inherit}
 }
 @media (max-width:640px){
   .hero-actions .btn{width:100%}
-  .hero-facts{flex-direction:column;gap:12px;margin-top:32px}
+  .hero-facts{flex-direction:column;gap:8px;margin-top:22px}
   .prod{flex-direction:column}
   .catalog{grid-auto-rows:auto}
-  .prod-img{flex:none;aspect-ratio:4/3;min-height:0;border-right:0}
+  .prod-img{flex:none;aspect-ratio:16/10;min-height:0;border-right:0}
   .prod-body{border-top:1px solid var(--linha);padding:24px 22px 26px}
   .prod h3{font-size:1.45rem}
+  .medidas{gap:6px}
+  .medidas li{padding:7px 11px;gap:6px}
   .prod .btn{align-self:stretch}
   .pilares{grid-template-columns:1fr;gap:18px}
   .dif-grid{grid-template-columns:1fr}
@@ -394,7 +446,7 @@ a{color:inherit}
   </defs>
 </svg>
 
-<a class="sr-only" href="#produtos">Pular para os produtos</a>
+<a class="sr-only skip" href="#produtos">Pular para os produtos</a>
 
 <!-- Cabeçalho -->
 <header class="header" id="topo">
@@ -454,7 +506,7 @@ a{color:inherit}
     </div>
     <div class="catalog">
       <article class="prod rv">
-        <div class="prod-img"><img src="imagens/catalogo-blocos.webp" alt="Bloco de concreto" width="1200" height="900" loading="lazy"></div>
+        <div class="prod-img"><img src="imagens/catalogo-blocos.webp" srcset="imagens/catalogo-blocos-480.webp 480w, imagens/catalogo-blocos-800.webp 800w, imagens/catalogo-blocos.webp 1200w" sizes="(max-width:640px) calc(100vw - 42px), (max-width:1060px) 46vw, 290px" alt="Bloco de concreto" width="1200" height="900" loading="lazy"></div>
         <div class="prod-body">
           <span class="prod-num">01</span>
           <h3>Blocos de concreto</h3>
@@ -467,7 +519,7 @@ a{color:inherit}
         </div>
       </article>
       <article class="prod rv" style="--d:.08s">
-        <div class="prod-img"><img src="imagens/catalogo-canaletas.webp" alt="Canaleta de concreto" width="1200" height="900" loading="lazy"></div>
+        <div class="prod-img"><img src="imagens/catalogo-canaletas.webp" srcset="imagens/catalogo-canaletas-480.webp 480w, imagens/catalogo-canaletas-800.webp 800w, imagens/catalogo-canaletas.webp 1200w" sizes="(max-width:640px) calc(100vw - 42px), (max-width:1060px) 46vw, 290px" alt="Canaleta de concreto" width="1200" height="900" loading="lazy"></div>
         <div class="prod-body">
           <span class="prod-num">02</span>
           <h3>Canaletas e <span style="white-space:nowrap">meias-calhas</span></h3>
@@ -480,7 +532,7 @@ a{color:inherit}
         </div>
       </article>
       <article class="prod rv" style="--d:.16s">
-        <div class="prod-img"><img src="imagens/catalogo-bloquete.webp" alt="Bloquete de concreto de 16 faces" width="1200" height="900" loading="lazy"></div>
+        <div class="prod-img"><img src="imagens/catalogo-bloquete.webp" srcset="imagens/catalogo-bloquete-480.webp 480w, imagens/catalogo-bloquete-800.webp 800w, imagens/catalogo-bloquete.webp 1200w" sizes="(max-width:640px) calc(100vw - 42px), (max-width:1060px) 46vw, 290px" alt="Bloquete de concreto de 16 faces" width="1200" height="900" loading="lazy"></div>
         <div class="prod-body">
           <span class="prod-num">03</span>
           <h3>Bloquetes</h3>
@@ -493,7 +545,7 @@ a{color:inherit}
         </div>
       </article>
       <article class="prod rv" style="--d:.24s">
-        <div class="prod-img"><img src="imagens/catalogo-cobogo.webp" alt="Cobogó de concreto" width="1200" height="900" loading="lazy"></div>
+        <div class="prod-img"><img src="imagens/catalogo-cobogo.webp" srcset="imagens/catalogo-cobogo-480.webp 480w, imagens/catalogo-cobogo-800.webp 800w, imagens/catalogo-cobogo.webp 1200w" sizes="(max-width:640px) calc(100vw - 42px), (max-width:1060px) 46vw, 290px" alt="Cobogó de concreto" width="1200" height="900" loading="lazy"></div>
         <div class="prod-body">
           <span class="prod-num">04</span>
           <h3>Cobogós</h3>
@@ -513,7 +565,7 @@ a{color:inherit}
 <section class="section sobre" id="empresa" aria-labelledby="t-empresa">
   <div class="wrap">
     <div class="sobre-foto rv">
-      <img src="imagens/foto-estoque.webp" alt="Pilhas de blocos de concreto paletizados no estoque" width="1000" height="817" loading="lazy">
+      <img src="imagens/foto-estoque.webp" srcset="imagens/foto-estoque-480.webp 480w, imagens/foto-estoque-800.webp 800w, imagens/foto-estoque.webp 1000w" sizes="(max-width:900px) 100vw, 480px" alt="Pilhas de blocos de concreto paletizados no estoque" width="1000" height="817" loading="lazy">
       <span class="sobre-selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Park Way, Brasília - DF</span>
     </div>
     <div class="sobre-text">
@@ -592,12 +644,12 @@ a{color:inherit}
       <p class="lead rv" style="--d:.12s">Nossos produtos no pátio e o universo da construção civil onde eles fazem a diferença.</p>
     </div>
     <div class="galeria-grid">
-      <button type="button" class="gal rv" data-full="imagens/foto-estoque.webp"><figure><img src="imagens/foto-estoque.webp" alt="Estoque de blocos de concreto paletizados" loading="lazy" width="1000" height="817"><figcaption>Estoque paletizado</figcaption></figure></button>
-      <button type="button" class="gal rv" style="--d:.06s" data-full="imagens/foto-blocos.webp"><figure><img src="imagens/foto-blocos.webp" alt="Blocos de concreto empilhados no pátio" loading="lazy" width="960" height="720"><figcaption>Blocos de concreto</figcaption></figure></button>
-      <button type="button" class="gal rv" style="--d:.12s" data-full="imagens/foto-bloquetes-palete.webp"><figure><img src="imagens/foto-bloquetes-palete.webp" alt="Palete de bloquetes de concreto" loading="lazy" width="1100" height="735"><figcaption>Bloquetes paletizados</figcaption></figure></button>
-      <button type="button" class="gal rv" data-full="imagens/foto-bloquete.webp"><figure><img src="imagens/foto-bloquete.webp" alt="Bloquete sobre piso intertravado" loading="lazy" width="600" height="800"><figcaption>Piso de bloquetes</figcaption></figure></button>
-      <button type="button" class="gal rv" style="--d:.06s" data-full="imagens/g-maquinas.webp"><figure><img src="imagens/g-maquinas-800.webp" alt="Caminhão betoneira e escavadeira em obra" loading="lazy" width="800" height="533"><figcaption>Máquinas e equipamentos</figcaption></figure></button>
-      <button type="button" class="gal rv" style="--d:.12s" data-full="imagens/g-concretagem.webp"><figure><img src="imagens/g-concretagem.webp" alt="Equipe fazendo concretagem de laje" loading="lazy" width="1000" height="666"><figcaption>Construção civil</figcaption></figure></button>
+      <button type="button" class="gal rv" data-full="imagens/foto-estoque.webp"><figure><img src="imagens/foto-estoque.webp" srcset="imagens/foto-estoque-480.webp 480w, imagens/foto-estoque-800.webp 800w, imagens/foto-estoque.webp 1000w" sizes="(max-width:640px) 100vw, (max-width:900px) 50vw, 380px" alt="Estoque de blocos de concreto paletizados" loading="lazy" width="1000" height="817"><figcaption>Estoque paletizado</figcaption></figure></button>
+      <button type="button" class="gal rv" style="--d:.06s" data-full="imagens/foto-blocos.webp"><figure><img src="imagens/foto-blocos.webp" srcset="imagens/foto-blocos-480.webp 480w, imagens/foto-blocos.webp 960w" sizes="(max-width:900px) 50vw, 380px" alt="Blocos de concreto empilhados no pátio" loading="lazy" width="960" height="720"><figcaption>Blocos de concreto</figcaption></figure></button>
+      <button type="button" class="gal rv" style="--d:.12s" data-full="imagens/foto-bloquetes-palete.webp"><figure><img src="imagens/foto-bloquetes-palete.webp" srcset="imagens/foto-bloquetes-palete-480.webp 480w, imagens/foto-bloquetes-palete-800.webp 800w, imagens/foto-bloquetes-palete.webp 1100w" sizes="(max-width:900px) 50vw, 380px" alt="Palete de bloquetes de concreto" loading="lazy" width="1100" height="735"><figcaption>Bloquetes paletizados</figcaption></figure></button>
+      <button type="button" class="gal rv" data-full="imagens/foto-bloquete.webp"><figure><img src="imagens/foto-bloquete.webp" srcset="imagens/foto-bloquete-480.webp 480w, imagens/foto-bloquete.webp 600w" sizes="(max-width:900px) 50vw, 380px" alt="Bloquete sobre piso intertravado" loading="lazy" width="600" height="800"><figcaption>Piso de bloquetes</figcaption></figure></button>
+      <button type="button" class="gal rv" style="--d:.06s" data-full="imagens/g-maquinas.webp"><figure><img src="imagens/g-maquinas-800.webp" srcset="imagens/g-maquinas-480.webp 480w, imagens/g-maquinas-800.webp 800w" sizes="(max-width:900px) 50vw, 380px" alt="Caminhão betoneira e escavadeira em obra" loading="lazy" width="800" height="533"><figcaption>Máquinas e equipamentos</figcaption></figure></button>
+      <button type="button" class="gal rv" style="--d:.12s" data-full="imagens/g-concretagem.webp"><figure><img src="imagens/g-concretagem.webp" srcset="imagens/g-concretagem-480.webp 480w, imagens/g-concretagem-800.webp 800w, imagens/g-concretagem.webp 1000w" sizes="(max-width:640px) 100vw, (max-width:900px) 50vw, 380px" alt="Equipe fazendo concretagem de laje" loading="lazy" width="1000" height="666"><figcaption>Construção civil</figcaption></figure></button>
     </div>
   </div>
 </section>
@@ -670,7 +722,7 @@ a{color:inherit}
       <p class="footer-about">Fabricação de blocos de concreto, canaletas, meias-calhas, bloquetes e cobogós com qualidade comprovada para todo o DF e entorno.</p>
     </div>
     <div>
-      <h2>Navegação</h2>
+      <p class="footer-tit">Navegação</p>
       <ul>
         <li><a href="#produtos">Produtos</a></li>
         <li><a href="#empresa">A empresa</a></li>
@@ -680,7 +732,7 @@ a{color:inherit}
       </ul>
     </div>
     <div>
-      <h2>Produtos</h2>
+      <p class="footer-tit">Produtos</p>
       <ul>
         <li><a href="#produtos">Blocos de concreto</a></li>
         <li><a href="#produtos">Canaletas e meias-calhas</a></li>
@@ -689,7 +741,7 @@ a{color:inherit}
       </ul>
     </div>
     <div>
-      <h2>Contato</h2>
+      <p class="footer-tit">Contato</p>
       <ul>
         <li><a href="https://wa.me/5561992679699" target="_blank" rel="noopener">WhatsApp (61) 99267-9699</a></li>
         <li><a href="https://maps.app.goo.gl/DZ4xfc6Rin1j3MFt6" target="_blank" rel="noopener">Park Way, Brasília - DF</a></li>
@@ -706,16 +758,24 @@ a{color:inherit}
   <div class="footer-bottom">
     <div class="wrap">
       <span>© <span id="ano">2026</span> Cardoso Pré-Moldados · Park Way, Brasília - DF</span>
-      <span>Todos os direitos reservados</span>
+      <span class="footer-legal"><a href="/privacidade/">Política de privacidade</a><button type="button" id="abrir-cookies">Preferências de cookies</button></span>
     </div>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies do Google para medir o resultado dos nossos anúncios. Você pode aceitar ou recusar. Saiba mais na <a href="/privacidade/">política de privacidade</a>.</p>
+  <div class="cookies-acoes">
+    <button type="button" class="btn btn-line btn-sm" data-cookies="recusado">Recusar</button>
+    <button type="button" class="btn btn-dark btn-sm" data-cookies="aceito">Aceitar</button>
+  </div>
+</div>
+
 <dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
   <button class="lb-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <img src="" alt="">
+  <img alt="">
   <p></p>
 </dialog>
 
@@ -760,26 +820,18 @@ a{color:inherit}
     secs.forEach(function(s){ if(s) so.observe(s); });
   }
 
-  // Profundidade: produtos da capa seguem o mouse e a rolagem
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var layers=[].slice.call(d.querySelectorAll('[data-depth]'));
-  if(layers.length && !reduce){
-    var mx=0,my=0,sy=0,ticking=false;
-    function apply(){
-      ticking=false;
-      layers.forEach(function(l){
-        var k=parseFloat(l.getAttribute('data-depth'))||10;
-        var r=l.getBoundingClientRect(), vis=r.bottom>0 && r.top<innerHeight;
-        if(!vis) return;
-        var c=(r.top+r.height/2-innerHeight/2)/innerHeight;
-        l.style.transform='translate3d('+(mx*k).toFixed(1)+'px,'+(my*k - c*k*2).toFixed(1)+'px,0)';
-      });
-    }
-    function req(){ if(!ticking){ ticking=true; requestAnimationFrame(apply); } }
-    if(window.matchMedia('(pointer:fine)').matches){
-      window.addEventListener('mousemove',function(e){ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); req(); },{passive:true});
-    }
-    window.addEventListener('scroll',req,{passive:true}); req();
+  // WhatsApp flutuante: some onde já existe botão de WhatsApp (pedido e rodapé)
+  var waf=d.querySelector('.wa-float'), alvosWA=[d.getElementById('contato'), d.querySelector('.footer')], visiveis=new Set();
+  if(waf && 'IntersectionObserver' in window){
+    var wo=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ en.isIntersecting ? visiveis.add(en.target) : visiveis.delete(en.target); });
+      atualizaWA();
+    },{threshold:.15});
+    alvosWA.forEach(function(el){ if(el) wo.observe(el); });
+  }
+  function atualizaWA(){
+    var ckAberto=d.getElementById('cookies') && !d.getElementById('cookies').hidden;
+    if(waf) waf.classList.toggle('escondido', visiveis.size>0 || ckAberto);
   }
 
   // WhatsApp passa pela página /obrigado (conversão do Google Ads)
@@ -803,6 +855,24 @@ a{color:inherit}
     if(f.nome.value.trim()) t+='\nNome: '+f.nome.value.trim();
     goWA('https://wa.me/5561992679699?text='+encodeURIComponent(t));
   }); }
+
+  // Aviso de cookies (LGPD)
+  var ck=d.getElementById('cookies'), escolha=null;
+  try{ escolha=localStorage.getItem('cookies-cardoso'); }catch(e){}
+  if(ck){
+    if(!escolha) ck.hidden=false;
+    atualizaWA();
+    ck.addEventListener('click',function(e){
+      var b=e.target.closest('[data-cookies]'); if(!b) return;
+      var v=b.getAttribute('data-cookies');
+      try{ localStorage.setItem('cookies-cardoso', v); }catch(err){}
+      var g=v==='aceito'?'granted':'denied';
+      if(window.gtag) gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});
+      ck.hidden=true; atualizaWA();
+    });
+    var abrir=d.getElementById('abrir-cookies');
+    if(abrir) abrir.addEventListener('click',function(){ ck.hidden=false; atualizaWA(); ck.querySelector('[data-cookies]').focus(); });
+  }
 
   // Galeria (ampliar)
   var lb=d.getElementById('lightbox');
