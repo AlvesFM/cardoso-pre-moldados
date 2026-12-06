@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade | Cardoso Pré-Moldados</title>
+<meta name="description" content="Como a Cardoso Pré-Moldados trata dados pessoais e cookies neste site.">
+<link rel="canonical" href="https://xn--cardosoprmoldadosdf-jzb.com.br/privacidade/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/imagens/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800..900&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--areia:#EFECE7;--grafite:#25282B;--laranja:#D97732;--laranja-texto:#A84F15;--muted:#5B6066}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--areia);color:var(--grafite);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.65;padding:48px 20px 72px}
+  main{max-width:720px;margin:0 auto;background:#fff;border-radius:20px;padding:clamp(24px,5vw,48px)}
+  .voltar{display:inline-block;margin-bottom:24px;color:var(--laranja-texto);font-weight:700;text-decoration:none}
+  h1{font-family:'Archivo',system-ui,sans-serif;font-stretch:82%;font-weight:900;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.05;text-transform:uppercase;margin-bottom:8px}
+  .data{color:var(--muted);font-size:.9rem;margin-bottom:28px}
+  h2{font-size:1.1rem;font-weight:700;margin:28px 0 8px}
+  p,li{color:#2E3236}
+  ul{padding-left:20px;display:grid;gap:6px}
+  a{color:var(--laranja-texto)}
+  button{margin-top:12px;min-height:44px;padding:0 20px;border-radius:100px;border:2px solid var(--grafite);background:#fff;font:700 .95rem 'Manrope',system-ui,sans-serif;cursor:pointer}
+  .ok{margin-top:8px;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <a class="voltar" href="/">← Voltar ao site</a>
+  <h1>Política de privacidade</h1>
+  <p class="data">Atualizada em 6 de dezembro de 2026</p>
+
+  <p>Esta página explica como a Cardoso Pré-Moldados, com sede no Park Way, Brasília - DF, trata os dados de quem visita este site, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+
+  <h2>Dados do pedido de orçamento</h2>
+  <p>O formulário "Monte seu pedido" não envia nada para um servidor nosso. Ao tocar em "Enviar pedido pelo WhatsApp", o texto com produto, quantidade, local de entrega e nome (opcional) é aberto no seu WhatsApp, e só é enviado se você confirmar o envio. A partir daí, a conversa segue as regras do WhatsApp e é usada apenas para responder ao seu orçamento e combinar a entrega.</p>
+
+  <h2>Cookies e medição de anúncios</h2>
+  <p>Usamos a tag do Google Ads para saber quantas pessoas chegam até o nosso WhatsApp a partir dos anúncios. Ela só grava cookies de publicidade no seu navegador se você tocar em "Aceitar" no aviso de cookies. Se você recusar, o Google recebe apenas sinais sem cookies, sem identificar você.</p>
+  <p>O site também carrega recursos de terceiros que podem registrar dados técnicos, como o endereço IP:</p>
+  <ul>
+    <li>Google Maps, no mapa da seção "Onde estamos";</li>
+    <li>Google Fonts, para as fontes do site.</li>
+  </ul>
+
+  <h2>Seus direitos</h2>
+  <p>Você pode pedir a confirmação, o acesso, a correção ou a exclusão dos seus dados, e retirar o consentimento a qualquer momento. Para isso, fale com a gente pelo WhatsApp <a href="https://wa.me/5561992679699">(61) 99267-9699</a>.</p>
+
+  <h2>Alterar sua escolha de cookies</h2>
+  <p>Sua escolha fica salva neste navegador. Para mudar, use o botão abaixo e escolha de novo no aviso.</p>
+  <button type="button" id="limpar">Escolher de novo</button>
+  <p class="ok" id="ok" hidden>Pronto. O aviso de cookies vai aparecer quando você voltar ao site.</p>
+</main>
+<script>
+  document.getElementById('limpar').addEventListener('click',function(){
+    try{ localStorage.removeItem('cookies-cardoso'); }catch(e){}
+    document.getElementById('ok').hidden=false;
+  });
+</script>
+</body>
+</html>

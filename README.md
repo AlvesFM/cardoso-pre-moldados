@@ -8,6 +8,20 @@ Site institucional de uma página da Cardoso Pré-Moldados (Park Way, Brasília 
 
 Publicado na Vercel a partir da branch `main`.
 
+- `privacidade/`: política de privacidade (LGPD). O aviso de cookies grava a escolha em `localStorage` (`cookies-cardoso`) e libera o Google Ads pelo Consent Mode só se o visitante aceitar.
+- `obrigado/`: página que registra a conversão do Google Ads antes de abrir o WhatsApp. Conta no máximo uma conversão a cada 30 min por navegador.
+- Imagens do catálogo e da galeria têm versões `-480` e `-800` usadas via `srcset`. Ao trocar uma foto, gere também essas versões.
+
+## Restaurar a versão anterior às correções da auditoria (dez/2026)
+
+A versão de antes está marcada com a tag `backup/antes-auditoria-2026-12-06`. Cada correção é um commit separado, então dá para desfazer só uma parte com `git revert <commit>`. Para voltar tudo:
+
+```sh
+git switch main
+git revert --no-edit backup/antes-auditoria-2026-12-06..HEAD   # desfaz as correções com novos commits
+# ou, para só ver a versão antiga: git switch --detach backup/antes-auditoria-2026-12-06
+```
+
 ## Fotos
 
 As fotos de produtos e do pátio são da própria Cardoso Pré-Moldados, enviadas pelo cliente, e foram tratadas (cor, contraste, nitidez e enquadramento) sem alterar os produtos:
