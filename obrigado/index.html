@@ -18,14 +18,23 @@
   gtag('js', new Date());
   gtag('config', 'AW-18601053031');
 </script>
-<!-- Event snippet for purchase conversion page -->
+<!-- Conversão do Google Ads: no máximo uma a cada 30 min por navegador,
+     e só quando a visita vem de um botão do site (parâmetro w). Recarregar a página não conta de novo. -->
 <script>
-  gtag('event', 'conversion', {
-    'send_to': 'AW-18601053031/PsfsCJeKocEdEOeW1qVF',
-    'value': 1.0,
-    'currency': 'BRL',
-    'event_callback': function(){ if(window.irWA) window.irWA(); }
-  });
+  (function(){
+    var veioDoSite=/[?&]w=/.test(location.search), agora=Date.now(), ultima=0;
+    try{ ultima=+localStorage.getItem('conv-cardoso')||0; }catch(e){}
+    window.contouConversao=false;
+    if(!veioDoSite || agora-ultima<30*60*1000) return;
+    try{ localStorage.setItem('conv-cardoso', String(agora)); }catch(e){}
+    window.contouConversao=true;
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18601053031/PsfsCJeKocEdEOeW1qVF',
+      'value': 1.0,
+      'currency': 'BRL',
+      'event_callback': function(){ if(window.irWA) window.irWA(); }
+    });
+  })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Obrigado | Cardoso Pré-Moldados</title>
@@ -64,7 +73,7 @@
     // abre o WhatsApp depois que o Google registra a conversão (ou em 1,5s, no máximo)
     var foi=false;
     window.irWA=function(){ if(foi) return; foi=true; location.replace(w); };
-    setTimeout(window.irWA,1500);
+    setTimeout(window.irWA, window.contouConversao ? 1500 : 300);
   })();
 </script>
 </body>
