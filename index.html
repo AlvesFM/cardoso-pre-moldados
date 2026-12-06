@@ -2,11 +2,19 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601053031"></script>
+<!-- Consentimento (LGPD): começa negado até o visitante aceitar no aviso de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c=null; try{ c=localStorage.getItem('cookies-cardoso'); }catch(e){}
+    var v=c==='aceito'?'granted':'denied';
+    gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,wait_for_update:500});
+  })();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601053031"></script>
+<script>
   gtag('js', new Date());
   gtag('config', 'AW-18601053031');
 </script>
@@ -271,6 +279,17 @@ a{color:inherit}
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
 .wa-float:hover{transform:scale(1.07)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* ===== Aviso de cookies ===== */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:95;max-width:440px;background:#fff;color:var(--texto);border-radius:var(--r);padding:20px 22px;box-shadow:0 24px 60px -20px rgba(28,30,32,.55);border:1px solid var(--linha)}
+.cookies[hidden]{display:none}
+.cookies p{font-size:.92rem;line-height:1.5}
+.cookies a{color:var(--laranja-texto);font-weight:700}
+.cookies-acoes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cookies-acoes .btn{flex:1 1 140px}
+.footer-bottom button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
+.footer-bottom a{text-decoration:underline}
+.footer-legal{display:flex;gap:16px;flex-wrap:wrap}
 
 /* ===== Lightbox ===== */
 .lightbox{margin:auto;border:0;padding:0;background:transparent;max-width:min(1100px,92vw);max-height:90vh;overflow:visible}
@@ -710,12 +729,20 @@ a{color:inherit}
   <div class="footer-bottom">
     <div class="wrap">
       <span>© <span id="ano">2026</span> Cardoso Pré-Moldados · Park Way, Brasília - DF</span>
-      <span>Todos os direitos reservados</span>
+      <span class="footer-legal"><a href="/privacidade/">Política de privacidade</a><button type="button" id="abrir-cookies">Preferências de cookies</button></span>
     </div>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/5561992679699?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies do Google para medir o resultado dos nossos anúncios. Você pode aceitar ou recusar. Saiba mais na <a href="/privacidade/">política de privacidade</a>.</p>
+  <div class="cookies-acoes">
+    <button type="button" class="btn btn-line btn-sm" data-cookies="recusado">Recusar</button>
+    <button type="button" class="btn btn-dark btn-sm" data-cookies="aceito">Aceitar</button>
+  </div>
+</div>
 
 <dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
   <button class="lb-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -807,6 +834,23 @@ a{color:inherit}
     if(f.nome.value.trim()) t+='\nNome: '+f.nome.value.trim();
     goWA('https://wa.me/5561992679699?text='+encodeURIComponent(t));
   }); }
+
+  // Aviso de cookies (LGPD)
+  var ck=d.getElementById('cookies'), escolha=null;
+  try{ escolha=localStorage.getItem('cookies-cardoso'); }catch(e){}
+  if(ck){
+    if(!escolha) ck.hidden=false;
+    ck.addEventListener('click',function(e){
+      var b=e.target.closest('[data-cookies]'); if(!b) return;
+      var v=b.getAttribute('data-cookies');
+      try{ localStorage.setItem('cookies-cardoso', v); }catch(err){}
+      var g=v==='aceito'?'granted':'denied';
+      if(window.gtag) gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});
+      ck.hidden=true;
+    });
+    var abrir=d.getElementById('abrir-cookies');
+    if(abrir) abrir.addEventListener('click',function(){ ck.hidden=false; ck.querySelector('[data-cookies]').focus(); });
+  }
 
   // Galeria (ampliar)
   var lb=d.getElementById('lightbox');

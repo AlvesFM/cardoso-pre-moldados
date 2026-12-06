@@ -2,11 +2,19 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601053031"></script>
+<!-- Consentimento (LGPD): mesmo critério do site -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c=null; try{ c=localStorage.getItem('cookies-cardoso'); }catch(e){}
+    var v=c==='aceito'?'granted':'denied';
+    gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});
+  })();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18601053031"></script>
+<script>
   gtag('js', new Date());
   gtag('config', 'AW-18601053031');
 </script>
